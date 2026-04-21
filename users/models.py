@@ -17,9 +17,11 @@ class User(Base):
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.now)
     updated_at = Column(DateTime, default=datetime.now)
-    product = relationship('Product', back_populates='user')
-    card = relationship('Card', back_populates='card')
-    order = relationship('Order', back_populates='order')
+
+    # Relationship nomlarini bir-biriga mosladik:
+    product = relationship('Products', back_populates='user')  # Klass nomi Products bo'lgani uchun
+    card = relationship('Card', back_populates='user', uselist=False)
+    order = relationship('Order', back_populates='user')
 
     def __repr__(self):
         return self.username
@@ -27,7 +29,6 @@ class User(Base):
 
 class TokenBlacklist(Base):
     __tablename__ = 'token_blacklist'
-
     id = Column(Integer, primary_key=True)
     token = Column(String(500), unique=True, nullable=False)
     blacklisted_at = Column(DateTime, default=datetime.now)
