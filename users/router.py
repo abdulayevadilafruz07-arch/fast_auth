@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from starlette import status
 from werkzeug.security import generate_password_hash, check_password_hash
 from jose import jwt, JWTError
+# from fastapi_jwt_auth2 import AuthJWT
 from datetime import datetime, timedelta
 
 from database import get_db
@@ -83,7 +84,7 @@ def sign_up(user: SignUpSchema, db: Session = Depends(get_db)):
         username=user.username,
         first_name=user.first_name,
         email=user.email,
-        password=generate_password_hash(user.password)
+        password=generate_password_hash(user.password),
     )
     db.add(new_user)
     db.commit()
@@ -95,24 +96,27 @@ def sign_up(user: SignUpSchema, db: Session = Depends(get_db)):
         "data": {
             "username": new_user.username,
             "first_name": new_user.first_name,
-            "email": new_user.email
+            "email": new_user.email,
+            "password": generate_password_hash(new_user.password),
         }
     })
 
 
 @router.post('/login')
 def login(data: LoginSchema, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.username == data.username).first()
+    db_user = db.query(User).filter(User.username == data.username).first()
 
-    if not user:
+    if not db_user:
         raise HTTPException(status_code=404, detail="Bu username topilmadi")
 
-    if not check_password_hash(user.password, data.password):
+    user=check_password_hash(db_user.password, data.password)
+
+    if not user:
         raise HTTPException(status_code=400, detail="Parol xato")
 
     return JSONResponse(content={
         "status": 200,
-        "message": "Muvaffaqiyatli login",
+        "message": "Muvaffaqiyatli login qilindi",
         "access_token": create_token(data.username, "access"),
         "refresh_token": create_token(data.username, "refresh")
     })

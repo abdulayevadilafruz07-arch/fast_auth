@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr
 from typing import Optional
-
+# from fastapi_jwt_auth2 import AuthJWT
 
 class SignUpSchema(BaseModel):
     first_name: Optional[str] = None
@@ -12,9 +12,9 @@ class SignUpSchema(BaseModel):
         "from_attributes": True,
         "json_schema_extra": {
             "example": {
-                "first_name": "Dilafruz",
-                "username": "Dilafruz10",
-                "email": "abdulayevadilafruz07@gmail.com",
+                "first_name": "Jasmina",
+                "username": "Jasmina10",
+                "email": "absoliyeva00@gmail.com",
                 "password": "password123"
             }
         }
@@ -28,7 +28,7 @@ class LoginSchema(BaseModel):
     model_config = {
         "json_schema_extra": {
             "example": {
-                "username": "Dilafruz10",
+                "username": "dilafruz10",
                 "password": "password123"
             }
         }
@@ -42,7 +42,7 @@ class ProfileUpdateSchema(BaseModel):
     model_config = {
         "json_schema_extra": {
             "example": {
-                "first_name": "Dilafruz",
+                "first_name": "dilafruz",
                 "email": "new_email@gmail.com"
             }
         }
@@ -67,3 +67,6 @@ class PasswordUpdateSchema(BaseModel):
 
 class RefreshTokenSchema(BaseModel):
     refresh_token: str
+
+# class Settings(BaseModel):
+#     authkey2_secret_key: str = "secret"
