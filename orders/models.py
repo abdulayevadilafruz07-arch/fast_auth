@@ -55,5 +55,4 @@ class OrderItem(Base):
     quantity = Column(Integer)
 
     order = relationship('Order', back_populates='items_order')
-
-
+    product = relationship('Products')

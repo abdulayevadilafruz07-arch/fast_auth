@@ -1,5 +1,4 @@
 from sqlalchemy.orm import relationship
-
 from database import Base
 from sqlalchemy import Column, Integer, String, Boolean, DateTime
 from datetime import datetime
@@ -19,8 +18,8 @@ class User(Base):
     updated_at = Column(DateTime, default=datetime.now)
 
     # Relationship nomlarini bir-biriga mosladik:
-    product = relationship('Products', back_populates='user')  # Klass nomi Products bo'lgani uchun
-    card = relationship('Card', back_populates='user', uselist=False)
+    product = relationship('Products', back_populates='user')
+    card = relationship('Card', back_populates='user')
     order = relationship('Order', back_populates='user')
 
     def __repr__(self):
